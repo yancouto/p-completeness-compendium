@@ -5,7 +5,7 @@ book_id: "B.9.9"
 categories: ["Network Flows"]
 status: "nc"
 tags: []
-references: [118, 241, 386, 238]
+references: [386, 118, 241, 238]
 related_problems:
   - id: bdgi
     relation: see-also
@@ -30,8 +30,8 @@ See [BDGI]({{< relref "./bdgi.md" >}}).
 
 ## Status
 
-$\NC$ (Gibbons, Karp, Miller, and Soroker [[1]](#1), Lingas and Karpinski [[2]](#2), Chatterjee, Ghosh, Gurjar, Raj, and Thierauf [[3]](#3)).
+$\NC$ (Chatterjee, Ghosh, Gurjar, Raj, and Thierauf [[1]](#1)).
 
 ## Remarks
 
-$\mathsf{RNC}^3$ algorithms for the problem were developed independently in [[1]](#1)[[2]](#2), reducing the problem in $\NC$ to [BM]({{< relref "./bm.md" >}}) (see also [PME]({{< relref "./pme.md" >}})). Combined with the $\NC$ algorithm for bipartite matching [[3]](#3), STI is in $\NC$. Lindell shows that the problem of determining whether two unrooted trees are isomorphic, namely the *Tree Isomorphism Problem*, can be solved in $\mathsf{DLOG}$; therefore, on an EREW-PRAM in $O(\log n)$ time using $n^{O(1)}$ processors [[4]](#4).
+$\mathsf{RNC}^3$ algorithms for the problem were developed independently by Gibbons, Karp, Miller, and Soroker [[2]](#2) and by Lingas and Karpinski [[3]](#3), reducing the problem in $\NC$ to [BM]({{< relref "./bm.md" >}}) (see also [PME]({{< relref "./pme.md" >}})). Combined with the $\NC$ algorithm for bipartite matching [[1]](#1), STI is in $\NC$. Lindell shows that the problem of determining whether two unrooted trees are isomorphic, namely the *Tree Isomorphism Problem*, can be solved in $\mathsf{DLOG}$; therefore, on an EREW-PRAM in $O(\log n)$ time using $n^{O(1)}$ processors [[4]](#4).

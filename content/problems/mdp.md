@@ -5,12 +5,14 @@ book_id: "B.9.5"
 categories: ["Network Flows"]
 status: "open"
 tags: ["RNC", "quasi-NC"]
-references: [12, 389]
+references: [12, 13, 389]
 related_problems:
   - id: paths
     relation: variant
   - id: mm
     relation: reduces-to
+  - id: 0-1-maxflow
+    relation: see-also
 ---
 
 ## Input
@@ -27,4 +29,4 @@ Open (Anderson [[1]](#1)).
 
 ## Remarks
 
-MDP is first reduced to a bidirectional flow problem that is in turn reduced in $\NC$ to a general matching problem [[1]](#1), see [MM]({{< relref "./mm.md" >}}). Combined with Svensson and Tarnawski's algorithm for general matching [[2]](#2), MDP is in $\mathsf{quasi\text{-}NC}$. See also [PATHS]({{< relref "./paths.md" >}}).
+Anderson shows that MDP is $\LOGSPACE$-reducible to a unit capacity *bidirectional* flow problem, which in turn reduces to finding a complete matching in a non-bipartite graph [[1]](#1)[[2]](#2). The latter reduction is similar to the standard reduction of unit capacity flow to bipartite matching (see [0-1 MaxFlow]({{< relref "./0-1-maxflow.md" >}})), but handling the bidirected arcs requires matching in general graphs, see [MM]({{< relref "./mm.md" >}}). This places MDP in $\mathsf{RNC}$, and, combined with Svensson and Tarnawski's $\mathsf{quasi\text{-}NC}$ algorithm for general matching [[3]](#3), in $\mathsf{quasi\text{-}NC}$. See also [PATHS]({{< relref "./paths.md" >}}).
