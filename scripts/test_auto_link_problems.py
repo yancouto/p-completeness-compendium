@@ -45,12 +45,14 @@ class AutoLinkProblemsTests(unittest.TestCase):
                   - p-complete
                   - p-hard
                   - open
+                  - nc
                 categories:
                   - Circuit Complexity
                   - Graph Theory
                 tags:
                   - CC
                   - RNC
+                  - quasi-NC
                 relations:
                   - see-also
                   - reduces-from
@@ -498,6 +500,35 @@ class AutoLinkProblemsTests(unittest.TestCase):
         result = self.run_script("--check")
         self.assertEqual(result.returncode, 2)
         self.assertIn("'related_problems' must be a YAML list in", result.stderr)
+
+    def test_accepts_nc_status(self):
+        (self.temp_dir / "content" / "problems" / "bm.md").write_text(
+            textwrap.dedent(
+                """\
+                ---
+                title: "Bipartite Matching"
+                acronym: "BM"
+                categories: ["Graph Theory"]
+                status: "nc"
+                tags: []
+                references: [1]
+                ---
+
+                ## Status
+
+                $\\NC$ (Author [[1]](#1)).
+
+                ## Remarks
+
+                Previously open.
+                """
+            ),
+            encoding="utf-8",
+        )
+        result = self.run_script()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        check = self.run_script("--check")
+        self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
 
 
 

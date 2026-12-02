@@ -31,9 +31,9 @@ In practice, `Input`, `Problem`, `Status`, and `Remarks` should be present.
 
 - The filename stem in `content/problems/<id>.md` must match the lowercased `acronym` (e.g., `acronym: "MAJPRED"` -> `majpred.md`).
 - `title` should be plain text without `$...$` LaTeX delimiters (e.g., `"d-Dimensional ..."` or `"k-Core"` rather than `'$d$-Dimensional ...'`), because `title` is rendered as raw text in the HTML `<title>` element and search autocomplete.
-- `status` must be one of: `p-complete`, `p-hard`, `open`.
+- `status` must be one of: `p-complete`, `p-hard`, `open`, `nc` (`nc` is reserved for long-standing open/contested problems later placed in $\NC$).
 - `categories`, `tags`, and `related_problems[*].relation` must use values from `data/problem_constraints.yaml`.
-  - `tags` is reserved for complexity classes defined in `data/problem_constraints.yaml` (`CC`, `RNC`) and should be `tags: []` for standard problems (not free-form topic keywords).
+  - `tags` is reserved for complexity classes defined in `data/problem_constraints.yaml` (`CC`, `RNC`, `quasi-NC`) and should be `tags: []` for standard problems (not free-form topic keywords).
 - `book_id` is optional for non-book entries.
 - `references` can mix bibliography IDs and inline objects.
 
@@ -49,6 +49,7 @@ Prefer status sentence forms:
 - `$\P$-complete under $\LOGSPACE$ reductions (...)`
 - `$\P$-hard (...)`
 - `Open (...)`
+- `$\NC$ (...)`
 
 Body citations should use linked format `[[i]](#i)`.
 
@@ -71,7 +72,7 @@ Body citations should use linked format `[[i]](#i)`.
 ## Quick review checklist
 
 1. Filename matches lowercased `acronym`, and `title` contains no raw `$...$` LaTeX.
-2. Frontmatter keys present, ordered consistently, and using allowed vocabularies (`tags: []` unless `CC`/`RNC`).
+2. Frontmatter keys present, ordered consistently, and using allowed vocabularies (`tags: []` unless `CC`/`RNC`/`quasi-NC`).
 3. Required sections present and in canonical order, with fixed parameters stated as fixed in `## Input`.
 4. Status line uses canonical math notation and linked citations.
 5. In-text citations use `[[i]](#i)`.

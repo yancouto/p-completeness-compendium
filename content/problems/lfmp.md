@@ -36,4 +36,4 @@ $\P$-complete (Anderson and Mayr [[1]](#1)).
 The reduction to show hardness is from a restricted version of [CVP]({{< relref "./cvp.md" >}}).
 LFMP remains $\P$-complete when restricted to planar graphs with maximum degree three. If the maximum degree of any vertex in $G$ is at most $\Delta$, there is an algorithm that can find a maximal path in $O(\Delta(\log n)^3)$ time using $n^2$ processors [[1]](#1).
 
-There is also an $\NC$ algorithm for finding a maximal path in planar graphs [[1]](#1). The complexity of the general problem of finding a maximal path is open [[1]](#1), although Anderson shows it to be in $\mathsf{RNC}$ [[2]](#2). See [MP]({{< relref "./mp.md" >}}).
+There is also an $\NC$ algorithm for finding a maximal path in planar graphs [[1]](#1). The general problem of finding a maximal path was previously shown to be in $\mathsf{RNC}$ by Anderson [[2]](#2) and is now known to be in $\NC$; see [MP]({{< relref "./mp.md" >}}).

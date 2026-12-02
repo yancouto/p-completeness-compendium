@@ -70,8 +70,8 @@
         <div class="multi-select-panel" hidden>
           {{ range ($statuses | uniq | sort) }}
             <label class="multi-select-option">
-              <input type="checkbox" value="{{ . }}" data-label="{{ if eq . "open" }}Open{{ else if eq . "p-hard" }}P-hard{{ else }}P-complete{{ end }}">
-              <span>{{ if eq . "open" }}Open{{ else if eq . "p-hard" }}P-hard{{ else }}P-complete{{ end }}</span>
+              <input type="checkbox" value="{{ . }}" data-label="{{ if eq . "open" }}Open{{ else if eq . "p-hard" }}P-hard{{ else if eq . "nc" }}NC{{ else }}P-complete{{ end }}">
+              <span>{{ if eq . "open" }}Open{{ else if eq . "p-hard" }}P-hard{{ else if eq . "nc" }}NC{{ else }}P-complete{{ end }}</span>
             </label>
           {{ end }}
         </div>
@@ -132,7 +132,7 @@
              data-content="{{ .Plain | lower }}">
       <div class="card-header">
         <span class="status status-{{ $status }}">
-          {{ if eq $status "open" }}Open{{ else if eq $status "p-hard" }}P-hard{{ else }}P-complete{{ end }}
+          {{ if eq $status "open" }}Open{{ else if eq $status "p-hard" }}P-hard{{ else if eq $status "nc" }}NC{{ else }}P-complete{{ end }}
         </span>
       </div>
       <h2>

@@ -3,12 +3,16 @@ title: "Directed or Undirected Depth-first Search"
 acronym: "DFS"
 book_id: "B.9.2"
 categories: ["Network Flows"]
-status: "open"
-tags: ["RNC"]
-references: [5, 6, 334, 85, 86, 135]
+status: "nc"
+tags: []
+references: [5, 6, 386, 334, 85, 86, 135]
 related_problems:
   - id: lfdfs
     relation: variant
+  - id: bm
+    relation: reduces-to
+  - id: mp
+    relation: reduces-from
 ---
 
 ## Input
@@ -21,8 +25,8 @@ Construct the depth-first search numbering of $G$ starting from vertex $s$.
 
 ## Status
 
-Open (Aggarwal and Anderson [[1]](#1), Aggarwal, Anderson, and Kao [[2]](#2)).
+$\NC$ (Aggarwal and Anderson [[1]](#1), Aggarwal, Anderson, and Kao [[2]](#2), Chatterjee, Ghosh, Gurjar, Raj, and Thierauf [[3]](#3)).
 
 ## Remarks
 
-$\mathsf{RNC}$ algorithms are now known for both the undirected [[1]](#1) and directed [[2]](#2) cases, subsuming earlier $\mathsf{RNC}$ results for planar graphs (Smith [[3]](#3)). For directed acyclic graphs, DFS is in $\NC$ (de la Torre and Kruskal [[4]](#4)[[5]](#5), Greenlaw [[6]](#6)).
+Both the undirected [[1]](#1) and directed [[2]](#2) cases $\NC$-reduce to weighted bipartite matching with polynomially bounded weights, which previously placed DFS in $\mathsf{RNC}$ (subsuming earlier $\mathsf{RNC}$ results for planar graphs, Smith [[4]](#4)). Combined with the $\NC$ algorithm for weighted bipartite matching [[3]](#3), DFS is in $\NC$; see [BM]({{< relref "./bm.md" >}}). For directed acyclic graphs, DFS was already known to be in $\NC$ (de la Torre and Kruskal [[5]](#5)[[6]](#6), Greenlaw [[7]](#7)).

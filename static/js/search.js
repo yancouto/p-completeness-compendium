@@ -2,7 +2,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const statusLabels = {
     'p-complete': 'P-complete',
     'p-hard': 'P-hard',
-    'open': 'Open'
+    'open': 'Open',
+    'nc': 'NC'
   };
 
   function normalize(value) {

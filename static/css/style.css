@@ -30,6 +30,7 @@
   --color-p-complete: #059669;
   --color-p-hard: #dc2626;
   --color-open: #d97706;
+  --color-nc: #2563eb;
   --color-header-bg: #1a1a1a;
   --color-header-text: #ffffff;
   --color-header-muted: rgba(255, 255, 255, 0.8);
@@ -65,6 +66,7 @@ html[data-theme="dark"] {
   --color-p-complete: #a6e22e;
   --color-p-hard: #ff6188;
   --color-open: #fd971f;
+  --color-nc: #66d9ef;
   --color-header-bg: #1e1f1c;
   --color-header-text: #f8f8f2;
   --color-header-muted: #d6d6cf;
@@ -355,6 +357,15 @@ html[data-theme="dark"] .problem-content ol li {
 .status-open {
   background: rgba(217, 119, 6, 0.1);
   color: var(--color-open);
+}
+
+.status-nc {
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--color-nc);
+}
+
+html[data-theme="dark"] .status-nc {
+  background: rgba(102, 217, 239, 0.14);
 }
 
 .problem-header h1 {

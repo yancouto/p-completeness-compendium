@@ -4,7 +4,7 @@ acronym: "PME"
 book_id: "B.9.8"
 categories: ["Network Flows"]
 status: "open"
-tags: ["RNC"]
+tags: ["RNC", "quasi-NC"]
 references:
   - 196
   - 271
@@ -14,6 +14,7 @@ references:
   - 144
   - 199
   - 275
+  - 389
   - author: "N. Anari and V. V. Vazirani"
     title: "Planar Graph Perfect Matching Is in NC"
     year: 2020
@@ -22,9 +23,12 @@ references:
     title: "Matching Is as Easy as the Decision Problem, in the NC Model"
     year: 2020
     doi: "10.4230/LIPIcs.ITCS.2020.54"
+  - 386
 related_problems:
   - id: mm
     relation: see-also
+  - id: bm
+    relation: variant
 ---
 
 ## Input
@@ -49,7 +53,7 @@ See remarks for [MM]({{< relref "./mm.md" >}}). PME seems to be the simplest of 
 
 Grigoriev and Karpinski show that if the *permanent* of $G$ is polynomially bounded, one can decide whether $G$ has a perfect matching in $\NC^2$. They show how to construct such a matching in $\NC^3$ [[5]](#5). See Grigoriev, Karpinski, and Singer [[6]](#6) and Karpinski [[7]](#7) for additional related work. Osiakwan and Akl designed an EREW-PRAM algorithm for solving the *Maximum Weight Perfect Matching Problem* for complete weighted graphs. Their algorithm runs in $O(n^3/p + n^2 \log n)$ time for $p \leq n$, where $n$ is the number of vertices in the graph and $p$ is the number of processors [[8]](#8).
 
-The problem is in $\mathsf{RNC}$, and there exists an $\NC$ algorithm for PME in planar graphs.
-However, only in 2020, Anari and Vazirani discovered an $\NC$ algorithm for its *search* variant, that is, an $\NC$ algorithm to *find* a perfect matching in planar graphs [[9]](#9).
+The problem is in $\mathsf{RNC}$ and in $\mathsf{quasi\text{-}NC}$ (Svensson and Tarnawski [[9]](#9)), and there exists an $\NC$ algorithm for PME in planar graphs.
+However, only in 2020, Anari and Vazirani discovered an $\NC$ algorithm for its *search* variant, that is, an $\NC$ algorithm to *find* a perfect matching in planar graphs [[10]](#10).
 
-Further developments show that the search variant is as hard as the decision variant, that is, given an $\NC$ algorithm for PME, it is possible to create an $\NC$ algorithm for *finding* a perfect matching in a general graph [[10]](#10). PME, however, remains an open problem.
+Further developments show that the search variant is as hard as the decision variant, that is, given an $\NC$ algorithm for PME, it is possible to create an $\NC$ algorithm for *finding* a perfect matching in a general graph [[11]](#11). For bipartite graphs, both the decision and search variants are in $\NC$ (Chatterjee, Ghosh, Gurjar, Raj, and Thierauf [[12]](#12)); see [BM]({{< relref "./bm.md" >}}). PME in general graphs, however, remains open.

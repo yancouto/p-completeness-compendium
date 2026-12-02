@@ -2,8 +2,8 @@
 title: '{{ replace .File.ContentBaseName "-" " " | title }}'
 acronym: ""
 categories: []  # allowed values: see data/problem_constraints.yaml
-status: "p-complete"  # allowed values: p-complete, p-hard, open
-tags: [] # allowed values: RNC and CC
+status: "p-complete"  # allowed values: p-complete, p-hard, open, nc
+tags: [] # allowed values: CC, RNC, quasi-NC
 date: '{{ .Date }}'
 draft: true
 references:

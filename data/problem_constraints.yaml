@@ -2,6 +2,7 @@ statuses:
   - p-complete
   - p-hard
   - open
+  - nc
 
 categories:
   - Discrete Dynamical Systems
@@ -23,6 +24,7 @@ categories:
 tags:
   - CC
   - RNC
+  - quasi-NC
 
 relations:
   - see-also

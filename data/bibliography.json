@@ -1727,5 +1727,30 @@
     "title": "Timed Prediction Problem for Sandpile Models",
     "year": "2025",
     "doi": "10.1007/978-3-032-01570-9_14"
+  },
+  "386": {
+    "authors": "A. Chatterjee, S. Ghosh, R. Gurjar, R. Raj, and T. Thierauf",
+    "title": "Bipartite Matching is in NC",
+    "year": "2026",
+    "doi": null,
+    "url": "https://eccc.weizmann.ac.il/report/2026/100/"
+  },
+  "387": {
+    "authors": "S. Kopparty and S. Saraf",
+    "title": "On the CGGRT Criterion for Detecting Bipartite Perfect Matchings in NC",
+    "year": "2026",
+    "doi": "10.48550/arXiv.2607.15554"
+  },
+  "388": {
+    "authors": "S. Fenner, R. Gurjar, and T. Thierauf",
+    "title": "Bipartite Perfect Matching is in Quasi-NC",
+    "year": "2021",
+    "doi": "10.1137/16M1097870"
+  },
+  "389": {
+    "authors": "O. Svensson and J. Tarnawski",
+    "title": "The Matching Problem in General Graphs is in Quasi-NC",
+    "year": "2017",
+    "doi": "10.1109/FOCS.2017.70"
   }
 }

@@ -61,7 +61,7 @@ This compendium is open source and welcomes contributions! Here's how you can he
 title: "Problem Name"
 acronym: "ACRONYM"
 categories: ["Circuit Complexity"]
-status: "p-complete"  # or "open" or "p-hard"
+status: "p-complete"  # or "open", "p-hard", or "nc"
 tags: []
 references:
   - author: "Author Name"
@@ -106,6 +106,7 @@ Add any additional notes about variants, complexity, algorithms, etc.
 - **References**: Include the original paper proving $\P$-completeness
 - **Related problems**: Link to problems used in reductions
 - **Remarks**: Note interesting variants, special cases in $\NC$, approximation algorithms, etc.
+- **NC status**: Reserved for problems that were open for a long time (e.g., previously known to be in $\mathsf{RNC}$) and later found to have $\NC$ algorithms. Do not add arbitrary problems in $\NC$.
 
 ---
 

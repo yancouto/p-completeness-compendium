@@ -5,11 +5,13 @@ book_id: "A.3.6"
 categories: ["Searching Graphs"]
 status: "p-complete"
 tags: []
-references: [12, 271, 196]
+references: [12, 271, 196, 386]
 related_problems:
   - id: mm
     relation: see-also
   - id: pme
+    relation: see-also
+  - id: bm
     relation: see-also
   - id: cvp
     relation: reduces-from-variant-of
@@ -31,10 +33,10 @@ An *alternating breadth-first search*, which has applications in some matching a
 
 ## Status
 
-$\P$-complete (Anderson [[1]](#1), Greenlaw, Hoover and Ruzzo [[4]](#4)).
+$\P$-complete (Anderson [[1]](#1), Greenlaw, Hoover and Ruzzo [[5]](#5)).
 
 ## Remarks
 
 
 The reduction to show hardness is from a variant of [CVP]({{< relref "./cvp.md" >}}) with OR and NOT gates, or from [NANDCVP]({{< relref "./nandcvp.md" >}}).
-The matching constructed by the search is not necessarily maximal. The problem of finding a *maximum matching* is in $\mathsf{RNC}$ (Mulmuley, Vazirani, and Vazirani [[2]](#2)). The problem of finding a *perfect matching* is also in $\mathsf{RNC}$ (Karp, Upfal, and Wigderson [[3]](#3)[[2]](#2)). See [MM]({{< relref "./mm.md" >}}) and [PME]({{< relref "./pme.md" >}}).
+The matching constructed by the search is not necessarily maximal. For general graphs, the problems of finding a *maximum matching* or a *perfect matching* are in $\mathsf{RNC}$ (Mulmuley, Vazirani, and Vazirani [[2]](#2), Karp, Upfal, and Wigderson [[3]](#3)); for bipartite graphs, they are in $\NC$ (Chatterjee, Ghosh, Gurjar, Raj, and Thierauf [[4]](#4)). See [MM]({{< relref "./mm.md" >}}), [PME]({{< relref "./pme.md" >}}), and [BM]({{< relref "./bm.md" >}}).

@@ -4,11 +4,13 @@ acronym: "MDP"
 book_id: "B.9.5"
 categories: ["Network Flows"]
 status: "open"
-tags: ["RNC"]
-references: [12]
+tags: ["RNC", "quasi-NC"]
+references: [12, 389]
 related_problems:
   - id: paths
     relation: variant
+  - id: mm
+    relation: reduces-to
 ---
 
 ## Input
@@ -25,4 +27,4 @@ Open (Anderson [[1]](#1)).
 
 ## Remarks
 
-MDP is first reduced to a bidirectional flow problem that is in turn reduced to a matching problem [[1]](#1). See [PATHS]({{< relref "./paths.md" >}}).
+MDP is first reduced to a bidirectional flow problem that is in turn reduced in $\NC$ to a general matching problem [[1]](#1), see [MM]({{< relref "./mm.md" >}}). Combined with Svensson and Tarnawski's algorithm for general matching [[2]](#2), MDP is in $\mathsf{quasi\text{-}NC}$. See also [PATHS]({{< relref "./paths.md" >}}).

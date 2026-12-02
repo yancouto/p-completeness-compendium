@@ -468,8 +468,8 @@ def _validate_status(problem: ProblemFile, constraints: ProblemConstraints, pref
     if stem_match is not None and status_raw is not None:
         appendix = stem_match.group("appendix")
         status = str(status_raw)
-        if appendix == "b" and status != "open":
-            errors.append(f"{prefix} appendix B problem must have status 'open' (found '{status}')")
+        if appendix == "b" and status not in ("open", "nc"):
+            errors.append(f"{prefix} appendix B problem must have status 'open' or 'nc' (found '{status}')")
         if appendix == "a" and status == "open":
             errors.append(f"{prefix} appendix A problem cannot have status 'open'")
     return errors
