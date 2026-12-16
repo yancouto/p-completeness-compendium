@@ -97,7 +97,7 @@
     "doi": "10.1016/0304-3975(84)90046-x"
   },
   "21": {
-    "authors": "L. Babai, S. Seres, and E. M. Luks. Permutation groups in NC",
+    "authors": "L. Babai, S. Seres, and E. M. Luks",
     "title": "Permutation groups in NC",
     "year": "1987",
     "doi": "10.1145/28395.28439"
@@ -223,7 +223,7 @@
     "doi": "10.1017/s030500410002168x"
   },
   "48": {
-    "authors": "J. F. Buss and J. Goldsmith. Nondeterminism within P. In C. Choffrut and M",
+    "authors": "J. F. Buss and J. Goldsmith",
     "title": "Nondeterminism within P",
     "year": "1991",
     "doi": "10.1007/bfb0020811"
@@ -1183,8 +1183,8 @@
     "doi": "10.1109/sct.1989.41817"
   },
   "256": {
-    "authors": "W. F. McColl. Planar crossovers",
-    "title": "IEEE Transactions on Computers, C-30(3):223–225, 1981.",
+    "authors": "W. F. McColl",
+    "title": "Planar crossovers",
     "year": "1981",
     "doi": null
   },
@@ -1357,8 +1357,8 @@
     "doi": "10.1109/fscs.1990.89529"
   },
   "304": {
-    "authors": "S. P. Reiss. Rational search",
-    "title": "Information Processing Letters, 8(2):87– 90, 1978.",
+    "authors": "S. P. Reiss",
+    "title": "Rational search",
     "year": "1978",
     "doi": null
   },
@@ -1519,8 +1519,8 @@
     "doi": null
   },
   "336": {
-    "authors": "J. Sorenson. Two fast GCD algorithms",
-    "title": "Manuscript, Department of Mathematics and Computer Science, Bulter University, Indianapolis, IN, January 1992.",
+    "authors": "J. Sorenson",
+    "title": "Two fast GCD algorithms",
     "year": "1992",
     "doi": null
   },
