@@ -68,6 +68,7 @@ Body citations should use linked format `[[i]](#i)`.
 - Prefer bibliography IDs when entries already exist in `data/bibliography.json`.
 - Use inline reference objects as first-class entries when a bibliography item is missing.
 - Ensure each in-text citation index refers to an existing rendered reference item.
+- Place the problem's main citation (the primary result cited in `## Status`) first in `references` (`[1]`), because the problem page's Cite button exports `[1]` as the main citation.
 
 ## Quick review checklist
 
@@ -77,6 +78,6 @@ Body citations should use linked format `[[i]](#i)`.
 4. Status line uses canonical math notation and linked citations.
 5. In-text citations use `[[i]](#i)`.
 6. Problem cross-links use `relref`.
-7. References are complete (ID-backed or inline object backed).
+7. References are complete (ID-backed or inline object backed) with the main citation from `## Status` placed first (`[1]`).
 8. Remarks include reduction source / variants where relevant.
 9. `uv run python scripts/auto_link_problems.py --check` passes with no changes or validation errors.

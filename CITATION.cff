@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use the P-completeness Compendium, please cite it as below."
+type: dataset
+title: "P-completeness Compendium"
+abstract: "A collaborative, searchable compendium of P-complete problems and related parallel complexity theory results."
+authors:
+  - family-names: "Soares Couto"
+    given-names: "Yan"
+    email: "yancouto@gmail.com"
+    orcid: "https://orcid.org/0009-0005-5850-8696"
+  - name: "P-completeness Compendium Contributors"
+date-released: 2026-03-26
+url: "https://yancouto.github.io/p-completeness-compendium/"
+repository-code: "https://github.com/yancouto/p-completeness-compendium"
+license: Unlicense
+keywords:
+  - "P-completeness"
+  - "parallel complexity"
+  - "computational complexity"
+  - "NC"
+  - "complexity theory"
+  - "compendium"

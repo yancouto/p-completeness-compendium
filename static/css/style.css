@@ -253,10 +253,16 @@ code {
   color: var(--color-text);
 }
 
-/* Hugo/Chroma may emit inline light backgrounds; force dark-friendly block in dark mode */
+/* Hugo/Chroma emits inline light-theme colors; override for dark mode readability */
 html[data-theme="dark"] .highlight pre {
   background: var(--color-card-bg) !important;
   border-color: var(--color-border);
+  color: var(--color-text) !important;
+}
+
+html[data-theme="dark"] .highlight pre code,
+html[data-theme="dark"] .highlight pre span {
+  background: transparent !important;
   color: var(--color-text) !important;
 }
 
@@ -555,41 +561,250 @@ html[data-theme="dark"] .problem-references li.reference-item.reference-item-hig
 
 /* Problem Page Back Action */
 .problem-back-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   margin-bottom: 0.85rem;
 }
 
-.problem-back-button {
-  display: inline-block;
-  padding: 0.34rem 0.64rem;
+.problem-back-button,
+.problem-cite-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.34rem 0.68rem;
   border-radius: 999px;
   border: 1px solid var(--color-border);
   background: var(--color-card-bg);
   color: var(--color-text-muted);
+  font-family: inherit;
   font-size: 0.86rem;
   line-height: 1;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.problem-back-button:hover {
+.problem-cite-button .material-symbols-outlined {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.problem-back-button:hover,
+.problem-cite-button:hover {
   color: var(--color-text);
   border-color: var(--color-primary);
   background: rgba(37, 99, 235, 0.08);
   text-decoration: none;
 }
 
-.problem-back-button:focus-visible {
+.problem-back-button:focus-visible,
+.problem-cite-button:focus-visible {
   outline: 2px solid #93c5fd;
   outline-offset: 2px;
 }
 
-html[data-theme="dark"] .problem-back-button {
+html[data-theme="dark"] .problem-back-button,
+html[data-theme="dark"] .problem-cite-button {
   background: rgba(47, 49, 41, 0.9);
   border-color: var(--color-border);
 }
 
-html[data-theme="dark"] .problem-back-button:hover {
+html[data-theme="dark"] .problem-back-button:hover,
+html[data-theme="dark"] .problem-cite-button:hover {
   background: rgba(102, 217, 239, 0.14);
   border-color: rgba(102, 217, 239, 0.5);
+}
+
+/* Citation Dialog */
+.cite-dialog {
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+  width: min(600px, calc(100vw - 2rem));
+  max-width: 100%;
+}
+
+.cite-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .cite-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.cite-dialog-inner {
+  padding: 1.25rem;
+}
+
+.cite-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.cite-dialog-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.cite-close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-card-bg);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.cite-close-button:hover {
+  color: var(--color-text);
+  border-color: var(--color-primary);
+}
+
+.cite-close-button:focus-visible,
+.cite-tab:focus-visible,
+.cite-action-button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.cite-tabs {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.85rem;
+}
+
+.cite-tab {
+  flex: 1;
+  padding: 0.48rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cite-tab:hover {
+  color: var(--color-text);
+}
+
+.cite-tab[aria-selected="true"] {
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="dark"] .cite-tab[aria-selected="true"] {
+  background: #3b3a32;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.cite-context {
+  margin: 0 0 0.6rem;
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+}
+
+.cite-bibtex {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-card-bg);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-height: 300px;
+  white-space: pre;
+  user-select: all;
+}
+
+.cite-bibtex code {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+.cite-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.cite-action-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cite-action-button .material-symbols-outlined {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.cite-action-primary {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: #ffffff;
+}
+
+.cite-action-primary:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+html[data-theme="dark"] .cite-action-primary {
+  color: #1e1f1c;
+}
+
+.cite-action-secondary {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.cite-action-secondary:hover {
+  border-color: var(--color-primary);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+html[data-theme="dark"] .cite-action-secondary:hover {
+  background: rgba(102, 217, 239, 0.14);
+}
+
+.cite-status {
+  margin-left: auto;
+  font-size: 0.84rem;
+  color: var(--color-accent);
 }
 
 /* Problems List */
@@ -1118,4 +1333,28 @@ html[data-theme="dark"] .home-search-option.is-active .home-search-hit {
     padding: var(--space-4);
   }
   
+}
+
+@media (max-width: 640px) {
+  .cite-dialog-inner {
+    padding: 1rem;
+  }
+
+  .cite-tabs {
+    flex-direction: column;
+  }
+
+  .cite-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cite-action-button {
+    justify-content: center;
+  }
+
+  .cite-status {
+    margin-left: 0;
+    text-align: center;
+  }
 }

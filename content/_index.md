@@ -25,6 +25,19 @@ These references cover foundational results and broad problem catalogs across ci
 
 See our [Contributing Guide]({{< relref "/about.md" >}}#contributing) for details.
 
+### Citing This Compendium
+
+If you use this compendium in your work, you can cite the website using the BibTeX entry below (or via [CITATION.cff](https://github.com/yancouto/p-completeness-compendium/blob/main/CITATION.cff) on GitHub). Individual problem pages also provide a **Cite** button in the top right to export BibTeX for that page or its main reference.
+
+```bibtex
+@misc{pcompendium,
+  author = {Soares Couto, Yan and {P-completeness Compendium Contributors}},
+  title  = {{P-completeness Compendium}},
+  year   = {2026},
+  url    = {https://yancouto.github.io/p-completeness-compendium/}
+}
+```
+
 ## Base P-complete problems
 
 - **[Circuit Value Problem (CVP)]({{< relref "/problems/cvp.md" >}})** — The foundational P-complete problem, analogous to SAT for NP-completeness

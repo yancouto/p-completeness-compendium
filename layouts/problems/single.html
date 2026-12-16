@@ -1,8 +1,26 @@
 {{ define "main" }}
+{{- $cff := readFile "CITATION.cff" | transform.Unmarshal (dict "format" "yaml") -}}
+{{- $compendiumAuthor := printf "{%s}" (.Site.Params.author | default "P-completeness Compendium Contributors") -}}
+{{- $compendiumTitle := $cff.title | default .Site.Title -}}
+{{- $compendiumBaseUrl := strings.TrimRight "/" ($cff.url | default "") -}}
+{{- $dateStr := printf "%v" (index $cff "date-released" | default "") -}}
+{{- $compendiumYear := "2026" -}}
+{{- if ge (len $dateStr) 4 -}}
+  {{- $compendiumYear = substr $dateStr 0 4 -}}
+{{- end -}}
+{{- $pageUrl := .Permalink -}}
+{{- if or (not (or (strings.HasPrefix $pageUrl "https://") (strings.HasPrefix $pageUrl "http://"))) (strings.Contains $pageUrl "localhost") (strings.Contains $pageUrl "127.0.0.1") -}}
+  {{- $pageUrl = printf "%s%s" $compendiumBaseUrl .RelPermalink -}}
+{{- end -}}
+
 <article class="problem">
   <header class="problem-header">
     <div class="problem-back-top">
       <a href="{{ "problems/" | relURL }}" class="problem-back-button">&larr; All Problems</a>
+      <button type="button" id="cite-open-button" class="problem-cite-button" aria-haspopup="dialog" aria-controls="cite-dialog">
+        <span class="material-symbols-outlined" aria-hidden="true">format_quote</span>
+        <span>Cite</span>
+      </button>
     </div>
     <div class="problem-meta">
       <span class="problem-status status-{{ .Params.status | default "p-complete" }}">
@@ -34,6 +52,8 @@
   <section class="problem-references">
     <h2>References</h2>
     {{- $refIndex := 0 -}}
+    {{- $mainCitation := dict -}}
+    {{- $hasMainCitation := false -}}
     <ol>
       {{ with .Params.references }}
       {{ range . }}
@@ -66,6 +86,10 @@
           {{- else }}{{- with $bib.url }}
             <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="external-link-icon" aria-label="Open link" title="Open link"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
           {{- end }}{{- end -}}
+          {{- if eq $refIndex 1 -}}
+            {{- $mainCitation = dict "kind" "misc" "authors" ($bib.authors | default "") "title" ($bib.title | default "") "year" (printf "%v" ($bib.year | default "")) "doi" ($bib.doi | default "") "url" ($bib.url | default "") -}}
+            {{- $hasMainCitation = true -}}
+          {{- end -}}
         {{- else if reflect.IsMap $ref -}}
           {{- $citation := printf "%v" (index $inline "citation") -}}
           {{- $authors := "" -}}
@@ -94,8 +118,20 @@
           {{- else }}{{- with index $inline "url" }}
             <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="external-link-icon" aria-label="Open link" title="Open link"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
           {{- end }}{{- end -}}
+          {{- if eq $refIndex 1 -}}
+            {{- $inlineTitle := cond (and (ne $title "") (ne $title "<nil>")) $title "" -}}
+            {{- $inlineYear := cond (and (ne $year "") (ne $year "<nil>")) $year "" -}}
+            {{- $inlineCitation := cond (and (ne $citation "") (ne $citation "<nil>")) $citation "" -}}
+            {{- $inlineUrl := (index $inline "url") | default (index $inline "link") | default "" -}}
+            {{- $mainCitation = dict "kind" "misc" "authors" $authors "title" $inlineTitle "year" $inlineYear "doi" (index $inline "doi" | default "") "url" $inlineUrl "citation" $inlineCitation -}}
+            {{- $hasMainCitation = true -}}
+          {{- end -}}
         {{- else -}}
           {{ $ref }}
+          {{- if eq $refIndex 1 -}}
+            {{- $mainCitation = dict "kind" "misc" "citation" (printf "%v" $ref) -}}
+            {{- $hasMainCitation = true -}}
+          {{- end -}}
         {{- end -}}
       </li>
       {{ end }}
@@ -106,6 +142,10 @@
         Greenlaw, R., Hoover, H. J., and Ruzzo, W. L. (1995). <em>Limits to Parallel Computation: P-Completeness Theory</em>. Oxford University Press. Problem {{ . }}.
         <a href="https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf" target="_blank" rel="noopener noreferrer" class="external-link-icon" aria-label="Open Greenlaw book PDF" title="Open Greenlaw book PDF"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
       </li>
+      {{- if eq $refIndex 1 -}}
+        {{- $mainCitation = dict "kind" "book" "authors" "Greenlaw, R. and Hoover, H. J. and Ruzzo, W. L." "authorsAlreadyBibtex" true "title" "Limits to Parallel Computation: P-Completeness Theory" "publisher" "Oxford University Press" "year" "1995" "note" (printf "Problem %s" .) "url" "https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf" -}}
+        {{- $hasMainCitation = true -}}
+      {{- end -}}
       {{ end }}
     </ol>
   </section>
@@ -128,5 +168,50 @@
     </ul>
   </section>
   {{ end }}
+  {{- $pageCitation := dict "slug" .File.ContentBaseName "title" .Title "acronym" (.Params.acronym | default "") "author" $compendiumAuthor "compendiumTitle" $compendiumTitle "year" $compendiumYear "url" $pageUrl -}}
+  {{- $citationPayload := dict "page" $pageCitation -}}
+  {{- if $hasMainCitation -}}
+    {{- $citationPayload = merge $citationPayload (dict "main" $mainCitation) -}}
+  {{- end -}}
+
+  <dialog id="cite-dialog" class="cite-dialog" aria-labelledby="cite-dialog-title" data-citation="{{ printf "%s" ($citationPayload | jsonify) }}">
+    <div class="cite-dialog-inner">
+      <div class="cite-dialog-header">
+        <h2 id="cite-dialog-title">Cite this problem</h2>
+        <button type="button" id="cite-close-button" class="cite-close-button" aria-label="Close citation dialog">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="cite-tabs" role="tablist" aria-label="Citation target">
+        <button type="button" id="cite-tab-page" class="cite-tab" role="tab" aria-selected="true" aria-controls="cite-panel" data-cite-target="page">
+          Compendium page
+        </button>
+        {{- if $hasMainCitation -}}
+        <button type="button" id="cite-tab-main" class="cite-tab" role="tab" aria-selected="false" aria-controls="cite-panel" data-cite-target="main" tabindex="-1">
+          Main citation [1]
+        </button>
+        {{- end -}}
+      </div>
+      <div id="cite-panel" class="cite-panel" role="tabpanel" aria-labelledby="cite-tab-page">
+        <p id="cite-context" class="cite-context"></p>
+        <pre class="cite-bibtex"><code id="cite-bibtex-code"></code></pre>
+      </div>
+      <div class="cite-actions">
+        <button type="button" id="cite-copy-button" class="cite-action-button cite-action-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+          <span class="cite-copy-label">Copy BibTeX</span>
+        </button>
+        <button type="button" id="cite-download-button" class="cite-action-button cite-action-secondary">
+          <span class="material-symbols-outlined" aria-hidden="true">download</span>
+          <span>Download .bib</span>
+        </button>
+        <span id="cite-status" class="cite-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </dialog>
 </article>
+{{ end }}
+
+{{ define "scripts" }}
+  <script src="{{ "js/cite.js" | relURL }}"></script>
 {{ end }}

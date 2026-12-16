@@ -698,5 +698,37 @@ class TestErrorPaths(unittest.TestCase):
             auto_link_problems.parse_problem_file(file_path)
 
 
+class ProblemCitationTests(unittest.TestCase):
+    def test_first_reference_matches_status_main_citation(self):
+        problems_dir = REPO_ROOT / "content" / "problems"
+        status_re = re.compile(r"^##\s*Status\s*\r?\n(.*?)(?=\r?\n##\s|\Z)", re.M | re.S)
+        cite_re = re.compile(r"\[\[(\d+)[^\]]*\]\]\(#\d+\)|\[(\d+)(?:[,\s][^\]]*)?\]")
+
+        for path in sorted(problems_dir.glob("*.md")):
+            if path.name == "_index.md":
+                continue
+            problem = auto_link_problems.parse_problem_file(path)
+            total_refs = auto_link_problems.count_reference_entries(problem)
+            self.assertGreaterEqual(total_refs, 1, f"{path.name}: expected at least 1 reference")
+
+            status_match = status_re.search(problem.body)
+            if not status_match:
+                continue
+
+            non_book_count = auto_link_problems.count_non_book_reference_entries(problem)
+            book_idx = non_book_count + 1 if problem.frontmatter.get("book_id") not in (None, "") else None
+            status_nums = [int(a or b) for a, b in cite_re.findall(status_match.group(1))]
+            before_status = problem.body[: status_match.start()]
+            before_nums = [int(a or b) for a, b in cite_re.findall(before_status)]
+            non_book_status = [n for n in status_nums if n != book_idx]
+
+            if non_book_status and not before_nums:
+                self.assertEqual(
+                    non_book_status[0],
+                    1,
+                    f"{path.name}: first non-book Status citation should be [1], got [{non_book_status[0]}]",
+                )
+
+
 if __name__ == "__main__":
     unittest.main()
